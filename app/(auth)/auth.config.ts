@@ -10,5 +10,5 @@ export const authConfig = {
     signIn: `${base}/login`,
   },
   providers: [],
-  trustHost: true,
+  trustHost: process.env.AUTH_URL ? false : process.env.NODE_ENV !== "production",
 } satisfies NextAuthConfig;
